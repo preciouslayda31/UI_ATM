@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PML BANK - ATM Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="atm">
+
+    <header>
+        <h1>PML BANK</h1>
+        <p class="subtitle">YOUR TRUSTED BANKING PARTNER</p>
+    </header>
+
+    <main class="screen">
+
+        <section id="welcome" class="panel active">
+            <h2>WELCOME TO</h2>
+            <h1>PML BANK</h1>
+            <p>Please press START to begin.</p>
+            <button onclick="showScreen('card')">START</button>
+        </section>
+
+        <section id="card" class="panel">
+            <h2>INSERT ATM CARD</h2>
+            <p>Please insert your ATM card to continue.</p>
+            <button onclick="showScreen('pin')">CONTINUE</button>
+            <button class="back" onclick="showScreen('welcome')">BACK</button>
+        </section>
+
+        <section id="pin" class="panel">
+            <h2>ENTER YOUR PIN</h2>
+            <p>Please enter your 4-digit PIN.</p>
+            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="Enter PIN" aria-label="Enter your PIN">
+            <p id="pinError" class="message" aria-live="polite"></p>
+            <button onclick="login()">ENTER</button>
+            <button class="back" onclick="showScreen('card')">CANCEL</button>
+        </section>
+
+        <section id="menu" class="panel">
+            <h2>MAIN MENU</h2>
+            <p>Please select your transaction.</p>
+
+            <div class="menu-buttons">
+                <button onclick="showScreen('withdraw')">CASH WITHDRAWAL</button>
+                <button onclick="showBalance()">BALANCE INQUIRY</button>
+                <button onclick="showScreen('deposit')">CASH DEPOSIT</button>
+                <button onclick="showScreen('transfer')">FUND TRANSFER</button>
+                <button onclick="showScreen('changePin')">CHANGE PIN</button>
+                <button class="exit" onclick="showScreen('exit')">EXIT</button>
+            </div>
+        </section>
+
+        <section id="withdraw" class="panel">
+            <h2>CASH WITHDRAWAL</h2>
+            <p>Select your desired amount to withdraw.</p>
+
+            <div class="amounts">
+                <button onclick="withdraw(200)">₱200</button>
+                <button onclick="withdraw(500)">₱500</button>
+                <button onclick="withdraw(1000)">₱1,000</button>
+                <button onclick="withdraw(2000)">₱2,000</button>
+                <button onclick="withdraw(3000)">₱3,000</button>
+                <button onclick="withdraw(5000)">₱5,000</button>
+                <button onclick="withdraw(10000)">₱10,000</button>
+            </div>
+
+            <p>Other Amount:</p>
+            <input type="number" id="otherAmount" min="1" placeholder="Enter amount">
+            <button onclick="customWithdraw()">CONFIRM AMOUNT</button>
+            <p id="withdrawMessage" class="message" aria-live="polite"></p>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="withdrawConfirm" class="panel">
+            <h2>CONFIRM WITHDRAWAL</h2>
+            <p>Please review your transaction.</p>
+            <p>Withdrawal Amount:</p>
+            <p class="balance" id="pendingAmount">₱0.00</p>
+            <p id="confirmBalance"></p>
+            <button onclick="confirmWithdrawal()">CONFIRM TRANSACTION</button>
+            <button class="back" onclick="cancelWithdrawal()">CANCEL</button>
+        </section>
+
+        <section id="balance" class="panel">
+            <h2>BALANCE INQUIRY</h2>
+            <p>Your available account balance is:</p>
+            <p class="balance" id="balanceText">₱50,000.00</p>
+            <button class="continue" onclick="showScreen('receipt')">CONTINUE</button>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="deposit" class="panel">
+            <h2>CASH DEPOSIT</h2>
+            <p>Enter the amount you want to deposit.</p>
+            <input type="number" id="depositAmount" min="1" placeholder="Enter amount">
+            <button onclick="depositMoney()">CONFIRM DEPOSIT</button>
+            <p id="depositMessage" class="message" aria-live="polite"></p>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="transfer" class="panel">
+            <h2>FUND TRANSFER</h2>
+            <p>Enter the recipient's account number.</p>
+            <input type="text" id="account" maxlength="12" inputmode="numeric" placeholder="Account Number">
+            <p>Enter transfer amount.</p>
+            <input type="number" id="transferAmount" min="1" placeholder="Enter amount">
+            <button onclick="transferMoney()">CONFIRM TRANSFER</button>
+            <p id="transferMessage" class="message" aria-live="polite"></p>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="changePin" class="panel">
+            <h2>CHANGE PIN</h2>
+            <p>Enter your current PIN.</p>
+            <input type="password" id="oldPin" maxlength="4" inputmode="numeric" placeholder="Current PIN">
+            <p>Enter your new 4-digit PIN.</p>
+            <input type="password" id="newPin" maxlength="4" inputmode="numeric" placeholder="New PIN">
+            <input type="password" id="confirmPin" maxlength="4" inputmode="numeric" placeholder="Confirm New PIN">
+            <button onclick="changePIN()">UPDATE PIN</button>
+            <p id="pinMessage" class="message" aria-live="polite"></p>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="receipt" class="panel">
+            <h2>TRANSACTION COMPLETE!</h2>
+            <p id="receiptMessage">Your transaction was successful.</p>
+            <p>Would you like a receipt?</p>
+            <button onclick="printReceipt()">PRINT RECEIPT</button>
+            <button class="back" onclick="showScreen('menu')">NO, THANK YOU</button>
+        </section>
+
+        <section id="error" class="panel">
+            <h2>TRANSACTION FAILED</h2>
+            <p id="errorText" class="message" aria-live="assertive"></p>
+            <button onclick="retryError()">TRY AGAIN</button>
+            <button class="back" onclick="showScreen('menu')">BACK TO MENU</button>
+        </section>
+
+        <section id="exit" class="panel">
+            <h2>THANK YOU!</h2>
+            <p>Thank you for using PML BANK.</p>
+            <p>Please take your ATM card.</p>
+            <button class="exit" onclick="restart()">BACK TO HOME</button>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        PML BANK SERVICES
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
